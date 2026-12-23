@@ -57,7 +57,10 @@ type SignerSetup = {
 };
 
 /** A sent envelope with signers in order, each at the given status. */
-async function createSentEnvelope(signerSetups: readonly SignerSetup[]) {
+async function createSentEnvelope(
+  signerSetups: readonly SignerSetup[],
+  delivery: "email" | "embedded" = "email",
+) {
   const userId = randomUUID();
   const envelopeId = randomUUID();
   const now = Math.floor(Date.now() / 1000);
@@ -83,8 +86,9 @@ async function createSentEnvelope(signerSetups: readonly SignerSetup[]) {
     `
       insert into envelopes (
         id, user_id, title, status, source_pdf_key, source_pdf_filename,
-        source_pdf_size_bytes, page_count, source_pdf_hash, sent_at, expires_at
-      ) values ($1, $2, 'Lease', 'sent', $3, 'lease.pdf', $4, 1, $5, $6, $7)
+        source_pdf_size_bytes, page_count, source_pdf_hash, sent_at, expires_at,
+        delivery
+      ) values ($1, $2, 'Lease', 'sent', $3, 'lease.pdf', $4, 1, $5, $6, $7, $8)
     `,
     [
       envelopeId,
@@ -94,6 +98,7 @@ async function createSentEnvelope(signerSetups: readonly SignerSetup[]) {
       createHash("sha256").update(sourcePdfBytes).digest("hex"),
       now,
       now + DAY,
+      delivery,
     ],
   );
   await database.query(
@@ -239,6 +244,49 @@ test("voiding emails the current signer and those who already signed, not those 
 
   assert.equal(byId.get(signedSigner.id)?.status, "signed");
   assert.equal(byId.get(currentSigner.id)?.signing_token_hash, null);
+});
+
+test("embedded, notified signer: voiding sends no email", async () => {
+  const envelope = await createSentEnvelope(
+    [{ status: "notified" }],
+    "embedded",
+  );
+  const [currentSigner] = envelope.signers;
+
+  assert.ok(currentSigner);
+
+  await voidSentEnvelope(
+    envelope.userId,
+    envelope.envelopeId,
+    { senderEmail: "sam@example.test", senderName: "Sam Sender" },
+    { database },
+  );
+
+  const notices = await capturedVoidNotices();
+
+  assert.equal(noticesTo(notices, currentSigner.email).length, 0);
+});
+
+test("embedded, one signer already signed: only that signer is told", async () => {
+  const envelope = await createSentEnvelope(
+    [{ status: "signed" }, { status: "notified" }],
+    "embedded",
+  );
+  const [signedSigner, currentSigner] = envelope.signers;
+
+  assert.ok(signedSigner && currentSigner);
+
+  await voidSentEnvelope(
+    envelope.userId,
+    envelope.envelopeId,
+    { senderEmail: "sam@example.test", senderName: "Sam Sender" },
+    { database },
+  );
+
+  const notices = await capturedVoidNotices();
+
+  assert.equal(noticesTo(notices, signedSigner.email).length, 1);
+  assert.equal(noticesTo(notices, currentSigner.email).length, 0);
 });
 
 test("voiding with no email provider is refused as a setup state and leaves the envelope sent (issue #225)", async () => {

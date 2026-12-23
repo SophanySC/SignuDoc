@@ -4251,11 +4251,14 @@ async function voidSentEnvelopeOnce(
     (signer) => signer.status === "notified",
   );
   const currentSigner = notifiedSigners[0];
-  // Everyone who was sent the envelope hears that it was voided: the signer
-  // whose turn it is, and those who already signed it. Signers still waiting
-  // for their turn were never invited, so they get nothing.
+  // Everyone who knows of the envelope from SignuDoc or has signed it hears
+  // that it was voided by email. Signers still waiting for their turn were
+  // never invited, so they get nothing; nor does the signer whose turn it is
+  // on an embedded envelope, who was never emailed an invitation.
   const invitedSigners = signers.filter(
-    (signer) => signer.status === "notified" || signer.status === "signed",
+    (signer) =>
+      signer.status === "signed" ||
+      (signer.status === "notified" && envelope.delivery !== "embedded"),
   );
   const voidedAt = Math.floor(Date.now() / 1000);
   const emailService =

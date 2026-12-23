@@ -471,7 +471,8 @@ following a link in an email. Your app signs the person in, asks SignuDoc
 for a signing link, and shows it in a frame on its page. SignuDoc emails
 no invitations or reminders for these envelopes. When an envelope is
 finished, the signers, copy recipients and sender get the finished document
-by email as usual.
+by email as usual. Voiding one emails only the signers who have already
+signed it.
 
 ### Allow your site
 
