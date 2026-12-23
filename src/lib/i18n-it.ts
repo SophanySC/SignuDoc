@@ -91,7 +91,7 @@ export const it: Partial<Record<SignerMessageKey, Message>> = {
     "Ai firmatari con lo stesso numero è stato chiesto di firmare nello stesso momento. Ogni numero è iniziato solo dopo la firma di tutti quelli con il numero precedente.",
   "certificate.cc": "Destinatari in copia",
   "certificate.ccNote":
-    "Hanno ricevuto una copia del documento completato. Non lo hanno firmato.",
+    "A loro è stata inviata una copia del documento completato. Non lo hanno firmato.",
   "certificate.events": "Registro delle attività",
   "certificate.check": "Come verificare questo certificato",
   "certificate.checkBody":
