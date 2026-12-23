@@ -71,3 +71,31 @@ test("every plural form of a translated error is kept", (context) => {
     );
   }
 });
+
+test("signers are told to try again in their own language", () => {
+  const f = "live.defaultSubmitError";
+  assert.equal(
+    signerErrorText("it", "Too many requests. Please try again soon.", f),
+    "Troppi tentativi in poco tempo. Aspetta qualche minuto e riprova.",
+  );
+  assert.equal(
+    signerErrorText(
+      "it",
+      "Other signers were signing at the same moment. Try again.",
+      f,
+    ),
+    "Altri firmatari stavano firmando nello stesso momento. Riprova.",
+  );
+});
+
+test("advice the server translated with values is kept", () => {
+  for (const message of [
+    "Una risposta a pagina 2 è troppo lunga per il suo riquadro nel documento. Accorciala a non più di 40 caratteri, o chiedi al mittente un riquadro più grande.",
+    "Provider (test) non è riuscito ad avviare la firma. Riprova fra poco.",
+  ]) {
+    assert.equal(
+      signerErrorText("it", message, "live.defaultSubmitError"),
+      message,
+    );
+  }
+});

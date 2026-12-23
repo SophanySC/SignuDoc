@@ -702,6 +702,30 @@ test("a signer who does not finish at the provider can try again", async () => {
   assert.ok(envelope.rows[0]?.revision_key);
 });
 
+test("a provider that cannot start is reported in the signer's language", async () => {
+  const draft = await createDraft();
+
+  await send(draft, "advanced");
+
+  const token = await linkFor(draft.riley.id);
+
+  await database.query(`update signers set language = 'it' where id = $1`, [
+    draft.riley.id,
+  ]);
+  await assert.rejects(
+    startProviderSigning(token, submissionFor(draft.riley), {
+      database,
+      // Nothing listens here.
+      env: { ...process.env, EIDEASY_API_URL: "http://127.0.0.1:1" },
+      storageService,
+    }),
+    {
+      message: "eID Easy non è riuscito ad avviare la firma. Riprova fra poco.",
+      statusCode: 502,
+    },
+  );
+});
+
 test("a return while another is saving the signature leaves that one to finish", async () => {
   const draft = await createDraft();
 

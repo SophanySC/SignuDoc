@@ -192,7 +192,7 @@ export function DocumentZoomControls({
         onClick={onReset}
         type="button"
       >
-        Fit
+        {t(locale, "zoom.fit")}
       </button>
     </div>
   );

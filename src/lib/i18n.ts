@@ -573,6 +573,15 @@ export const en = {
     "Preparing the source PDF so placed fields stay aligned with the stored page size.",
   "zoom.in": "Zoom in",
   "zoom.out": "Zoom out",
+  "error.answerTooLong":
+    "An answer on page {page} is too long to fit in its box on the document. Shorten it to {max} characters or fewer, or ask the sender for a bigger box.",
+  "error.providerStart":
+    "{provider} could not start the signature. Try again in a moment.",
+  "error.signedAtSameMoment":
+    "Other signers were signing at the same moment. Try again.",
+  "error.tooManyRequests": "Too many requests. Please try again soon.",
+  "pdf.pageLabel": "Rendered PDF page {page}",
+  "zoom.fit": "Fit",
 };
 
 export type SignerMessageKey = keyof typeof en;

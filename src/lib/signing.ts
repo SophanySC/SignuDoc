@@ -364,7 +364,7 @@ function getSigningDocumentUrl(token: string): string {
 /**
  * The language fixed on this signer at sending. Legacy rows use English.
  */
-function getSignerLocale(context?: {
+export function getSignerLocale(context?: {
   signer: { language?: SignerLocale | null };
 }): SignerLocale {
   return context?.signer.language ?? "en";
@@ -2653,7 +2653,10 @@ async function assertTypedValuesFitTheirFields(
 
   if (tooLong) {
     throw new SigningMutationError(
-      `An answer on page ${tooLong.page} is too long to fit in its box on the document. Shorten it to ${tooLong.maxCharacters} characters or fewer, or ask the sender for a bigger box.`,
+      t(getSignerLocale(context), "error.answerTooLong", {
+        max: tooLong.maxCharacters,
+        page: tooLong.page,
+      }),
       400,
     );
   }
@@ -2924,7 +2927,7 @@ async function retryWhileRouteChanges<T>(attempt: () => Promise<T>) {
 
       if (tries >= MAX_ROUTE_ATTEMPTS) {
         throw new SigningMutationError(
-          "Other signers were signing at the same moment. Try again.",
+          t("en", "error.signedAtSameMoment"),
           409,
         );
       }

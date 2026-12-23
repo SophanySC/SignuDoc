@@ -205,6 +205,17 @@ test("an answer too long for its box is refused, one that wraps to fit is taken"
       /page 1 is too long to fit in its box/.test(error.message) &&
       /Shorten it to \d+ characters or fewer/.test(error.message),
   );
+
+  // The same refusal reaches an Italian signer in Italian, page and limit too.
+  await database.query(`update signers set language = 'it' where id = $1`, [
+    rileyId,
+  ]);
+  await assert.rejects(sign(`BEGIN ${"W".repeat(240)} FINISH-MARKER`), {
+    message: `Una risposta a pagina 1 è troppo lunga per il suo riquadro nel documento. Accorciala a non più di ${tooLongNow.maxCharacters} caratteri, o chiedi al mittente un riquadro più grande.`,
+  });
+  await database.query(`update signers set language = null where id = $1`, [
+    rileyId,
+  ]);
   assert.deepEqual(await readState(), { status: "notified", value: null });
 
   const answer =

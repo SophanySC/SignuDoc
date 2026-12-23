@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 
 import { getDb, queryOne, type DbPool } from "./db/connection.ts";
+import { t } from "./i18n.ts";
 import type { SignedInAccount } from "./saved-signature.ts";
 import { findSignatures, fillSignature } from "./services/pdf-incremental.ts";
 import {
@@ -32,6 +33,7 @@ import {
 import { buildSignerRevisionKey } from "./services/storage-keys.ts";
 import type { SignerCheckMethod } from "./signer-checks.ts";
 import {
+  getSignerLocale,
   prepareSignerSubmission,
   submitSigningForToken,
   SigningMutationError,
@@ -247,7 +249,9 @@ export async function startProviderSigning(
     await storageService.deleteObject(revisionKey).catch(() => undefined);
     console.error(`[signing] ${provider.name} refused to start:`, error);
     throw new SigningMutationError(
-      `${provider.name} could not start the signature. Try again in a moment.`,
+      t(getSignerLocale(context), "error.providerStart", {
+        provider: provider.name,
+      }),
       502,
     );
   }

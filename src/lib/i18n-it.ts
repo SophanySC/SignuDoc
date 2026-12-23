@@ -589,4 +589,14 @@ export const it: Partial<Record<SignerMessageKey, Message>> = {
   "pdf.loadingHint": "Un attimo: prepariamo il documento.",
   "zoom.in": "Ingrandisci",
   "zoom.out": "Riduci",
+  "error.answerTooLong":
+    "Una risposta a pagina {page} è troppo lunga per il suo riquadro nel documento. Accorciala a non più di {max} caratteri, o chiedi al mittente un riquadro più grande.",
+  "error.providerStart":
+    "{provider} non è riuscito ad avviare la firma. Riprova fra poco.",
+  "error.signedAtSameMoment":
+    "Altri firmatari stavano firmando nello stesso momento. Riprova.",
+  "error.tooManyRequests":
+    "Troppi tentativi in poco tempo. Aspetta qualche minuto e riprova.",
+  "pdf.pageLabel": "Pagina {page} del documento",
+  "zoom.fit": "Adatta",
 };

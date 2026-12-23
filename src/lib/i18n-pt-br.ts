@@ -579,4 +579,14 @@ export const ptBR: Partial<Record<SignerMessageKey, Message>> = {
   "pdf.loadingHint": "Um momento: estamos preparando o documento.",
   "zoom.in": "Aumentar zoom",
   "zoom.out": "Diminuir zoom",
+  "error.answerTooLong":
+    "Uma resposta na página {page} é longa demais para o campo no documento. Reduza-a para no máximo {max} caracteres ou peça ao remetente um campo maior.",
+  "error.providerStart":
+    "{provider} não conseguiu iniciar a assinatura. Tente novamente em instantes.",
+  "error.signedAtSameMoment":
+    "Outros signatários estavam assinando no mesmo momento. Tente novamente.",
+  "error.tooManyRequests":
+    "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
+  "pdf.pageLabel": "Página {page} do documento",
+  "zoom.fit": "Ajustar",
 };
