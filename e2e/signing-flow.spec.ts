@@ -21,6 +21,7 @@ import {
   hasValidSignature,
   startWebhookReceiver,
 } from "./support/webhook-receiver";
+import { t } from "../src/lib/i18n";
 
 const PASSWORD = "correct horse battery staple 42";
 // The accent and the em dash are on purpose: download file names are built
@@ -2275,6 +2276,126 @@ test("an app shows the signing page in its own site, only on a site an administr
     }
 
     expect(invitations).toEqual([]);
+  });
+
+  await test.step("an Italian signer reads Italian from consent to the end, and on opening the link again", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const title = "Italian portal agreement";
+    const signatureField = {
+      height: 0.05,
+      page: 1,
+      type: "signature",
+      width: 0.3,
+      x: 0.1,
+    };
+    const created = await api.post("/api/v1/envelopes", {
+      headers: auth(),
+      multipart: {
+        data: JSON.stringify({
+          fields: [
+            { ...signatureField, signer: "italian", y: 0.5 },
+            { ...signatureField, signer: "waiting", y: 0.7 },
+          ],
+          send: {
+            delivery: "embedded",
+            language: "it",
+            permittedUseConfirmed: true,
+          },
+          signers: [
+            {
+              email: `italian-signer+${String(Date.now())}@example.com`,
+              language: "it",
+              name: "Robin Portal",
+              ref: "italian",
+            },
+            // Never signs. The envelope stays open, so the first signer's
+            // used link says "already signed" rather than "completed".
+            {
+              email: `waiting-signer+${String(Date.now())}@example.com`,
+              name: "Sam Waiting",
+              ref: "waiting",
+            },
+          ],
+          title,
+        }),
+        file: {
+          buffer: await readFile(
+            await writeSamplePdf(
+              test.info().outputPath("italian-agreement.pdf"),
+            ),
+          ),
+          mimeType: "application/pdf",
+          name: "agreement.pdf",
+        },
+      },
+    });
+
+    expect(created.status(), await created.text()).toBe(201);
+
+    const envelope = (await created.json()) as {
+      id: string;
+      signers: Array<{ id: string }>;
+    };
+    const made = await api.post(
+      `/api/v1/envelopes/${envelope.id}/signers/${envelope.signers[0]!.id}/embed-link`,
+      { data: { origin: portal.origin }, headers: auth() },
+    );
+
+    expect(made.status()).toBe(201);
+
+    const { url } = (await made.json()) as { url: string };
+    const context = await browser.newContext();
+    const portalPage = await context.newPage();
+
+    await portalPage.goto(portal.pageFor(url));
+
+    const frame = portalPage.frameLocator("#signing");
+    const container = frame.locator("div[lang]").first();
+    const heading = frame.getByRole("heading", { level: 1 });
+    const consent = frame.getByRole("dialog", {
+      name: t("it", "consentDialog.title"),
+    });
+
+    await expect(consent).toBeVisible();
+    await expect(consent).toHaveAttribute("lang", "it");
+    await expect(container).toHaveAttribute("lang", "it");
+    await consent
+      .getByRole("checkbox", { name: t("it", "consentDialog.checkboxAria") })
+      .check();
+    await consent
+      .getByRole("button", { name: t("it", "consentDialog.agree") })
+      .click();
+    await frame
+      .getByRole("button", {
+        exact: true,
+        name: t("it", "field.summary.signature"),
+      })
+      .click();
+    await frame
+      .getByRole("dialog", { name: t("it", "modal.addSignature") })
+      .getByRole("button", { name: t("it", "modal.applySignature") })
+      .click();
+    await frame
+      .getByRole("button", { exact: true, name: t("it", "live.finish") })
+      .click();
+    await frame
+      .getByRole("dialog", { name: t("it", "finishDialog.title") })
+      .getByRole("button", { name: t("it", "finishDialog.finishSigning") })
+      .click();
+
+    await expect(heading).toHaveText(t("it", "done.title"));
+    await expect(
+      frame.getByText(t("it", "done.recorded", { title })),
+    ).toBeVisible();
+    await expect(container).toHaveAttribute("lang", "it");
+
+    await portalPage.goto(portal.pageFor(url));
+    await expect(heading).toHaveText(t("it", "state.alreadySigned.title"));
+    await expect(
+      frame.getByText(t("it", "state.alreadySigned.description")),
+    ).toBeVisible();
+    await expect(container).toHaveAttribute("lang", "it");
+    await context.close();
   });
 
   await api.dispose();
