@@ -48,7 +48,7 @@ export const it: Partial<Record<SignerMessageKey, Message>> = {
     "{sender} ti ha inviato “{title}” da esaminare e approvare elettronicamente.",
   "approval.consent.title": "Prima di approvare",
   "approval.reject.description":
-    "Il mittente ({sender}) saprà che hai respinto il documento. La procedura si chiude per tutti e non si può annullare.",
+    "Il mittente ({sender}) saprà che hai respinto il documento. La procedura si chiude per tutti e non potrai tornare indietro.",
   "approval.reject.title": "Respingere questo documento?",
   "approval.rejecting": "Invio in corso...",
   "certificate.signersApprovers": "Firmatari e approvatori",
@@ -501,16 +501,16 @@ export const it: Partial<Record<SignerMessageKey, Message>> = {
   "privacy.intro":
     "{organization} usa questo sito per inviare documenti da firmare elettronicamente. Questa informativa spiega quali dati vengono raccolti quando firmi, perché e che cosa puoi fare al riguardo.",
   "privacy.recipients.vercelBlob":
-    "Le altre parti del documento vedono il tuo nome, la tua email e la tua firma. I servizi che fanno funzionare questo sito trattano questi dati per {organization}: il fornitore di hosting (Vercel), il fornitore del database (ad esempio Neon), l'archiviazione dei file (Vercel Blob) e il fornitore di posta elettronica (Resend). Alcuni hanno sede negli Stati Uniti; se i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
+    "Le altre persone coinvolte nel documento vedono il tuo nome, la tua email e la tua firma. I servizi che fanno funzionare questo sito trattano questi dati per {organization}: il fornitore di hosting (Vercel), il fornitore del database (ad esempio Neon), l'archiviazione dei file (Vercel Blob) e il fornitore di posta elettronica (Resend). Alcuni hanno sede negli Stati Uniti; se i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
   "privacy.recipients.vercelStorage":
-    "Le altre parti del documento vedono il tuo nome, la tua email e la tua firma. I servizi che fanno funzionare questo sito trattano questi dati per {organization}: il fornitore di hosting (Vercel), il fornitore del database (ad esempio Neon), l'archiviazione dei file configurata per il sito e il fornitore di posta elettronica (Resend). Alcuni hanno sede negli Stati Uniti; se i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
+    "Le altre persone coinvolte nel documento vedono il tuo nome, la tua email e la tua firma. I servizi che fanno funzionare questo sito trattano questi dati per {organization}: il fornitore di hosting (Vercel), il fornitore del database (ad esempio Neon), l'archiviazione dei file configurata per il sito e il fornitore di posta elettronica (Resend). Alcuni hanno sede negli Stati Uniti; se i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
   "privacy.recipients.selfHostedBlob":
-    "Le altre parti del documento vedono il tuo nome, la tua email e la tua firma. {organization} ospita questo sito insieme al suo database. Gli eventuali fornitori di hosting o di database che utilizza, l'archiviazione dei file (Vercel Blob) e il fornitore di posta elettronica (Resend) trattano i tuoi dati per suo conto. Alcuni hanno sede negli Stati Uniti; se i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
+    "Le altre persone coinvolte nel documento vedono il tuo nome, la tua email e la tua firma. {organization} ospita questo sito insieme al suo database. Gli eventuali fornitori di hosting o di database che utilizza, l'archiviazione dei file (Vercel Blob) e il fornitore di posta elettronica (Resend) trattano i tuoi dati per suo conto. Alcuni hanno sede negli Stati Uniti; se i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
   "privacy.recipients.selfHostedLocal":
-    "Le altre parti del documento vedono il tuo nome, la tua email e la tua firma. {organization} ospita questo sito e conserva i documenti nel proprio spazio di archiviazione, insieme al database. Gli eventuali fornitori di hosting o di database che utilizza e il fornitore di posta elettronica (Resend), quando vengono inviate email, trattano i tuoi dati per suo conto. Se uno di questi servizi ha sede negli Stati Uniti e i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
+    "Le altre persone coinvolte nel documento vedono il tuo nome, la tua email e la tua firma. {organization} ospita questo sito e conserva i documenti nel proprio spazio di archiviazione, insieme al database. Gli eventuali fornitori di hosting o di database che utilizza e il fornitore di posta elettronica (Resend), quando vengono inviate email, trattano i tuoi dati per suo conto. Se uno di questi servizi ha sede negli Stati Uniti e i dati escono dallo Spazio economico europeo, sono protetti dall'EU-US Data Privacy Framework o da clausole contrattuali tipo.",
   "privacy.recipients.heading": "Chi altro tratta i dati",
   "privacy.responsible.body":
-    "{organization} è responsabile dei tuoi dati (è il “titolare del trattamento”).",
+    "{organization} è il titolare del trattamento dei tuoi dati.",
   "privacy.responsible.contactLead": "Puoi scrivere a",
   "privacy.responsible.contactTail": ".",
   "privacy.responsible.heading": "Chi è responsabile",
