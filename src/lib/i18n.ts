@@ -1,9 +1,10 @@
 // Shared signer catalogue. English defines the keys; translations may be partial.
 // Sent envelopes keep their own language and each signer keeps theirs.
 
+import { it } from "./i18n-it.ts";
 import { ptBR } from "./i18n-pt-br.ts";
 
-export const SIGNER_LANGUAGES = ["en", "es", "pt-BR"] as const;
+export const SIGNER_LANGUAGES = ["en", "es", "pt-BR", "it"] as const;
 
 export type SignerLocale = (typeof SIGNER_LANGUAGES)[number];
 
@@ -1136,11 +1137,13 @@ export const dictionaries: Record<SignerLocale, Catalogue> = {
   en,
   es,
   "pt-BR": ptBR,
+  it,
 };
 export const LANGUAGE_NAMES: Record<SignerLocale, string> = {
   en: "English",
   es: "Español",
   "pt-BR": "Português (Brasil)",
+  it: "Italiano",
 };
 export function dateLocale(locale: string): string {
   return locale === "en" ? "en-US" : locale === "es" ? "es-ES" : locale;

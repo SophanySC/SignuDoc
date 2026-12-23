@@ -75,6 +75,14 @@ test fails if any other key is missing. Dates use `pt-BR` formats, and a
 migration widens the language constraints of `app_settings`, `signers` and
 `envelopes` to accept `pt-BR`.
 
+Italian (`it`) is the fourth language, in `src/lib/i18n-it.ts`. Like
+Brazilian Portuguese it translates every key except the built-in disclosure
+sections, and an administrator writes the Italian disclosure under Settings,
+Organization. It addresses signers as "tu" and says "documento"; "busta"
+(envelope) appears only in the certificate, and a catalogue test checks this.
+Deadlines use `it-IT` formats, and a migration widens the same three language
+constraints to accept `it`.
+
 Both implementation rounds of issue #200 are included; the PR remains a draft.
 Czech, Bulgarian and French catalogues and further legal starting texts are
 separate changes. No Czech legal text is shipped here.

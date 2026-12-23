@@ -123,6 +123,7 @@ const signerLanguageOptions: Array<{
   { label: "English", value: "en" },
   { label: "Español", value: "es" },
   { label: "Português (Brasil)", value: "pt-BR" },
+  { label: "Italiano", value: "it" },
 ];
 
 export function OrganizationSettings({

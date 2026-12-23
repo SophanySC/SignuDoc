@@ -130,3 +130,37 @@ test("Brazilian Portuguese plurals follow the pt-BR rules", () => {
     assert.equal(t("pt-BR", "live.remaining", { count }), expected);
   }
 });
+
+test("Italian translates every key but the built-in disclosure sections", () => {
+  const { errors, missing } = validateCatalogue(en, dictionaries.it);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(
+    [...missing].sort(),
+    ["covers", "needs", "paper", "using", "withdraw"].flatMap((s) => [
+      `disclosure.${s}.heading`,
+      `disclosure.${s}.text`,
+    ]),
+  );
+  assert.equal(
+    t("it", "disclosure.consent"),
+    "Ho letto l'informativa riportata sopra, posso aprire e salvare file PDF su questo dispositivo e accetto l'uso di documenti e firme elettronici per questo documento.",
+  );
+  assert.equal(LANGUAGE_NAMES.it, "Italiano");
+});
+
+test("Italian plurals", () => {
+  assert.equal(
+    t("it", "live.remaining", { count: 1 }),
+    "1 campo obbligatorio da compilare",
+  );
+  assert.equal(
+    t("it", "live.remaining", { count: 2 }),
+    "2 campi obbligatori da compilare",
+  );
+});
+
+test("signers never read the word busta", () => {
+  for (const [key, message] of Object.entries(dictionaries.it))
+    if (!key.startsWith("certificate."))
+      assert.doesNotMatch(JSON.stringify(message), /\bbust[ae]\b/i, key);
+});

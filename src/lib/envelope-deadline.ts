@@ -118,6 +118,14 @@ const deadlineFormatters = {
     timeZone: "UTC",
     year: "numeric",
   }),
+  it: new Intl.DateTimeFormat("it-IT", {
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    month: "long",
+    timeZone: "UTC",
+    year: "numeric",
+  }),
 } as const;
 
 /** "December 12, 2026 at 9:20 PM UTC", or the same date in the signer's language. */
