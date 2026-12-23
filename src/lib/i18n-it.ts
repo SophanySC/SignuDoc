@@ -582,4 +582,11 @@ export const it: Partial<Record<SignerMessageKey, Message>> = {
   "verify.sendNewCode": "Invia un nuovo codice",
   "verify.step": "Passaggio {step} di {total}.",
   "verify.title": "Conferma la tua identità",
+  "fieldEditor.done": "Fatto",
+  "pdf.failed": "Non riusciamo a mostrare questa pagina.",
+  "pdf.failedHint": "Ricarica la pagina o riprova fra poco.",
+  "pdf.loading": "Carichiamo la pagina…",
+  "pdf.loadingHint": "Un attimo: prepariamo il documento.",
+  "zoom.in": "Ingrandisci",
+  "zoom.out": "Riduci",
 };

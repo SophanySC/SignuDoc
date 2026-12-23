@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { type SignerLocale, t } from "@/lib/i18n";
 import {
   loadPdfJsModule,
   PDF_JS_STANDARD_FONT_DATA_URL,
@@ -17,12 +18,14 @@ export type PdfPageRenderState = "error" | "loading" | "ready";
 
 type PdfPageCanvasProps = {
   documentUrl: string | null;
+  locale?: SignerLocale;
   onRenderStateChange?: (state: PdfPageRenderState) => void;
   pageNumber: number;
 };
 
 export function PdfPageCanvas({
   documentUrl,
+  locale = "en",
   onRenderStateChange,
   pageNumber,
 }: PdfPageCanvasProps) {
@@ -266,13 +269,13 @@ export function PdfPageCanvas({
           <div className="well max-w-[320px] px-5 py-4">
             <p className="text-sm font-bold text-(--fg)">
               {renderState === "error"
-                ? "We couldn't render this PDF page."
-                : "Rendering document page..."}
+                ? t(locale, "pdf.failed")
+                : t(locale, "pdf.loading")}
             </p>
             <p className="mt-1.5 text-sm leading-6 text-(--secondary)">
               {renderState === "error"
-                ? "Reload the page or try this draft again in a moment."
-                : "Preparing the source PDF so placed fields stay aligned with the stored page size."}
+                ? t(locale, "pdf.failedHint")
+                : t(locale, "pdf.loadingHint")}
             </p>
           </div>
         </div>

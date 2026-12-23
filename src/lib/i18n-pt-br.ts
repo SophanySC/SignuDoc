@@ -572,4 +572,11 @@ export const ptBR: Partial<Record<SignerMessageKey, Message>> = {
   "verify.sendNewCode": "Enviar um novo código",
   "verify.step": "Etapa {step} de {total}.",
   "verify.title": "Confirme que é você",
+  "fieldEditor.done": "Concluir",
+  "pdf.failed": "Não foi possível mostrar esta página.",
+  "pdf.failedHint": "Recarregue a página ou tente novamente em instantes.",
+  "pdf.loading": "Carregando a página…",
+  "pdf.loadingHint": "Um momento: estamos preparando o documento.",
+  "zoom.in": "Aumentar zoom",
+  "zoom.out": "Diminuir zoom",
 };

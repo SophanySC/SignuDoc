@@ -2,6 +2,8 @@
 
 import { type PointerEvent as ReactPointerEvent } from "react";
 
+import { type SignerLocale, t } from "@/lib/i18n";
+
 export type DocumentPanGesture = {
   hasMoved: boolean;
   pointerId: number;
@@ -148,11 +150,13 @@ export function endDocumentPanGesture(input: {
 }
 
 export function DocumentZoomControls({
+  locale = "en",
   onDecrease,
   onIncrease,
   onReset,
   zoomLevel,
 }: {
+  locale?: SignerLocale;
   onDecrease: () => void;
   onIncrease: () => void;
   onReset: () => void;
@@ -163,7 +167,7 @@ export function DocumentZoomControls({
   return (
     <div className="inline-flex min-h-11 items-center gap-0.5 rounded-xl bg-(--surface) p-1">
       <button
-        aria-label="Zoom out"
+        aria-label={t(locale, "zoom.out")}
         className="inline-flex size-9 items-center justify-center rounded-[0.5625rem] text-lg leading-none text-(--fg) transition hover:bg-white disabled:text-(--placeholder) disabled:hover:bg-transparent"
         disabled={zoomLevel <= MIN_DOCUMENT_ZOOM_LEVEL}
         onClick={onDecrease}
@@ -175,7 +179,7 @@ export function DocumentZoomControls({
         {zoomPercentage}%
       </div>
       <button
-        aria-label="Zoom in"
+        aria-label={t(locale, "zoom.in")}
         className="inline-flex size-9 items-center justify-center rounded-[0.5625rem] text-lg leading-none text-(--fg) transition hover:bg-white disabled:text-(--placeholder) disabled:hover:bg-transparent"
         disabled={zoomLevel >= MAX_DOCUMENT_ZOOM_LEVEL}
         onClick={onIncrease}

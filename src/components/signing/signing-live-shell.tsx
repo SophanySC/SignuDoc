@@ -80,6 +80,7 @@ import {
 import { truncateToWholeCharacters } from "@/lib/text-truncate";
 import { postToEmbedParent } from "./embed-parent-message";
 import { type SignerLocale, t } from "@/lib/i18n";
+import { signerErrorText } from "@/lib/signer-error";
 
 const typedSignatureFont = typedSignatureFontFamily;
 
@@ -1050,7 +1051,9 @@ export function SigningLiveShell({
           return;
         }
 
-        setSubmitError(payload?.error ?? t(locale, "live.defaultSubmitError"));
+        setSubmitError(
+          signerErrorText(locale, payload?.error, "live.defaultSubmitError"),
+        );
         setReauthPassword("");
         setIsSubmitting(false);
         return;
@@ -1105,7 +1108,9 @@ export function SigningLiveShell({
       } | null;
 
       if (!response.ok || typeof payload?.consentedAt !== "number") {
-        setConsentError(payload?.error ?? t(locale, "consentDialog.saveError"));
+        setConsentError(
+          signerErrorText(locale, payload?.error, "consentDialog.saveError"),
+        );
         return false;
       }
 
@@ -1150,7 +1155,7 @@ export function SigningLiveShell({
         }
 
         setDeclineError(
-          payload?.error ?? t(locale, "live.defaultDeclineError"),
+          signerErrorText(locale, payload?.error, "live.defaultDeclineError"),
         );
         setIsDeclining(false);
         return;
@@ -1334,6 +1339,7 @@ export function SigningLiveShell({
               <div className="flex flex-col gap-3 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center">
                 <div className="flex justify-center xl:justify-start">
                   <DocumentZoomControls
+                    locale={locale}
                     onDecrease={() =>
                       applyZoomLevel(
                         clampDocumentZoomLevel(zoomLevel - DOCUMENT_ZOOM_STEP),
@@ -1438,6 +1444,7 @@ export function SigningLiveShell({
                     >
                       <PdfPageCanvas
                         documentUrl={record.documentUrl}
+                        locale={locale}
                         onRenderStateChange={setPdfRenderState}
                         pageNumber={activePage}
                       />
@@ -2069,10 +2076,10 @@ function SignerFieldEditor({
   const dropdown = field.type === "dropdown";
   const placeholder = dropdown
     ? field.required
-      ? "Choose one"
-      : "No answer"
+      ? t(locale, "live.chooseOne")
+      : t(locale, "live.noAnswer")
     : field.type === "number"
-      ? "Number"
+      ? t(locale, "field.canvas.number")
       : label;
   const preview = (
     <FittedFieldText
@@ -2175,13 +2182,18 @@ function SignerFieldEditor({
       {open && (
         <DialogFrame
           locale={locale}
-          description={error ?? (field.required ? "Required" : "Optional")}
+          description={
+            error ??
+            t(locale, field.required ? "pills.required" : "live.optional")
+          }
           fallbackFocusId={id}
           onClose={() => setOpen(false)}
           title={label}
         >
           {editor}
-          <ShellButton onClick={() => setOpen(false)}>Done</ShellButton>
+          <ShellButton onClick={() => setOpen(false)}>
+            {t(locale, "fieldEditor.done")}
+          </ShellButton>
         </DialogFrame>
       )}
     </div>

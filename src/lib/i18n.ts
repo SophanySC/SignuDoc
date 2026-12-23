@@ -565,6 +565,14 @@ export const en = {
   "verify.sendNewCode": "Send a new code",
   "verify.step": "Step {step} of {total}.",
   "verify.title": "Confirm it's you",
+  "fieldEditor.done": "Done",
+  "pdf.failed": "We couldn't render this PDF page.",
+  "pdf.failedHint": "Reload the page or try this draft again in a moment.",
+  "pdf.loading": "Rendering document page...",
+  "pdf.loadingHint":
+    "Preparing the source PDF so placed fields stay aligned with the stored page size.",
+  "zoom.in": "Zoom in",
+  "zoom.out": "Zoom out",
 };
 
 export type SignerMessageKey = keyof typeof en;
